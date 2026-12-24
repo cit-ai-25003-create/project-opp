@@ -1,7 +1,9 @@
 Project Overview
 
-The Emergency Management System is a C++ application developed using Object-Oriented Programming (OOP).
+The Quiz Game is a simple C++ application developed using Object-Oriented Programming (OOP).
 
-The system is designed to organize and manage emergency cases by storing patient information and tracking their case status. It allows users to add new emergency cases, display patient records, search for cases using a unique Case ID, update case status, and delete completed or unnecessary records.
+The game allows the player to enter their name and answer three multiple-choice questions. Each question has three possible answers, and the player receives 10 points for every correct answer.
 
-The main goal of this project is to make emergency information management easier, faster, and more organized.
+At the end of the game, the system displays the player’s final score out of 30 points.
+
+The main goal of this project is to create a simple and interactive quiz game while demonstrating the main concepts of Object-Oriented Programming in C++.
