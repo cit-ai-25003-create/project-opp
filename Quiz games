@@ -1,0 +1,59 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Game {
+private:
+    string player;
+protected:
+    int score;
+public:
+    Game(string name) : player(name), score(0) {}
+    virtual ~Game() { cout << "Game finished.\n"; }
+    void showPlayer() { cout << "\nPlayer: " << player << '\n'; }
+    void addScore(int points) { score += points; }
+    void addScore(int points, string message) {
+        score += points;
+        cout << message << '\n';
+    }
+    virtual void play() = 0;
+};
+
+class QuizGame : public Game {
+private:
+    void ask(string question, string a, string b, string c, int answer) {
+        int choice;
+        cout << "\n" << question << '\n';
+        cout << "1. " << a << '\n';
+        cout << "2. " << b << '\n';
+        cout << "3. " << c << '\n';
+        cout << "Your answer: ";
+        cin >> choice;
+        if (choice == answer) {
+            addScore(10, "Correct answer!");
+        } else {
+            addScore(0);
+            cout << "Wrong answer!\n";
+        }
+    }
+public:
+    QuizGame(string name) : Game(name) {}
+    void play()  {
+        showPlayer();
+        cout << "--- QUIZ GAME ---\n";
+        ask("1) Which language is this project written in?", "Python", "C++", "Java", 2);
+        ask("2) How many days are in a week?", "5", "6", "7", 3);
+        ask("3) Which one is an input device?", "Keyboard", "Monitor", "Speaker", 1);
+        cout << "\nFinal score: " << score << " / 30\n";
+    }
+};
+
+int main() {
+    string name;
+    cout << "Enter your name: ";
+    getline(cin, name);
+    Game* game = new QuizGame(name);
+    game->play();
+    delete game;
+    return 0;
+}
